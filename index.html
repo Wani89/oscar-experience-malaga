@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oscar Experience · Málaga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azulejo: #1d5c6e;
+    --azulejo-deep:#0f3a47;
+    --terracota:#c9603a;
+    --cal:#f6efe2;
+    --cal-2:#efe4cf;
+    --mural:#e3a13c;
+    --mural-2:#9e3b5a;
+    --ink:#1c1714;
+    --line: rgba(28,23,20,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cal);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  img{max-width:100%; display:block;}
+  .wrap{max-width:880px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- NAV / PROGRESS ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,239,226,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:880px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; color:var(--azulejo-deep);}
+  .brand span{color:var(--terracota);}
+  .topnav{display:flex; gap:18px; font-size:0.82rem;}
+  .topnav a{color:var(--ink); text-decoration:none; opacity:0.65;}
+  .topnav a:hover{opacity:1;}
+  @media (max-width:560px){ .topnav{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:78px 0 64px;
+    background:
+      radial-gradient(620px 420px at 88% -10%, rgba(227,161,60,0.35), transparent 60%),
+      radial-gradient(500px 360px at 5% 110%, rgba(29,92,110,0.28), transparent 60%);
+    overflow:hidden;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--azulejo-deep); background:rgba(29,92,110,0.08);
+    border:1px solid rgba(29,92,110,0.25);
+    padding:6px 12px; border-radius:100px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:"●"; color:var(--terracota); font-size:0.6rem;}
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 3.8rem);
+    line-height:1.04;
+    max-width:11ch;
+    color:var(--azulejo-deep);
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--terracota);
+  }
+  .hero-sub{
+    margin-top:22px; max-width:480px;
+    font-size:1.05rem; line-height:1.55; color:#3a322c;
+  }
+  .hero-meta{
+    margin-top:34px; display:flex; gap:28px; flex-wrap:wrap;
+  }
+  .meta-item{font-size:0.86rem;}
+  .meta-item .label{display:block; text-transform:uppercase; letter-spacing:0.08em; font-size:0.68rem; opacity:0.55; margin-bottom:4px;}
+  .meta-item .val{font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; color:var(--azulejo-deep);}
+
+  /* tile strip motif - inspired by azulejo tiles */
+  .tile-strip{
+    display:flex; height:14px; margin-top:54px; border-radius:4px; overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+  }
+  .tile-strip span{flex:1;}
+  .t1{background:var(--azulejo);} .t2{background:var(--terracota);}
+  .t3{background:var(--mural);} .t4{background:var(--azulejo-deep);}
+  .t5{background:var(--mural-2);} .t6{background:var(--cal-2); border-right:1px solid var(--line); border-left:1px solid var(--line);}
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{padding:64px 0;}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:34px;}
+  .sec-num{
+    font-family:'Fraunces',serif; font-size:0.9rem; color:var(--terracota);
+    border:1px solid var(--terracota); border-radius:50%;
+    width:30px; height:30px; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .sec-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem); color:var(--azulejo-deep);}
+  .sec-kicker{font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em; opacity:0.5; margin-top:2px;}
+
+  /* ---------- CARDS GRID ---------- */
+  .grid{display:grid; gap:18px;}
+  .grid-2{grid-template-columns:1fr 1fr;}
+  @media (max-width:640px){ .grid-2{grid-template-columns:1fr;} }
+
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    overflow:hidden; transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover{transform:translateY(-3px); box-shadow:0 14px 30px rgba(28,23,20,0.1);}
+  .card-img{height:180px; width:100%; overflow:hidden; background:var(--cal-2);}
+  .card-img img{width:100%; height:100%; object-fit:cover;}
+  .card-body{padding:18px 20px 22px;}
+  .card-body h3{font-size:1.12rem; margin-bottom:6px; color:var(--azulejo-deep);}
+  .card-body p{font-size:0.9rem; line-height:1.5; color:#4a423b;}
+  .card-tag{
+    display:inline-block; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--terracota); margin-bottom:8px; font-weight:600;
+  }
+
+  /* ---------- TAPAS LIST ---------- */
+  .tapas-list{
+    background:var(--azulejo-deep); color:var(--cal); border-radius:18px;
+    padding:38px 30px; position:relative; overflow:hidden;
+  }
+  .tapas-list::before{
+    content:""; position:absolute; inset:0;
+    background:
+      linear-gradient(135deg, transparent 48%, rgba(227,161,60,0.18) 50%, transparent 52%);
+    pointer-events:none;
+  }
+  .tapas-list h2{color:var(--cal);}
+  .tapas-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:13px 0; border-bottom:1px dashed rgba(246,239,226,0.25);
+    gap:16px;
+  }
+  .tapas-row:last-child{border-bottom:none;}
+  .tapas-name{font-family:'Fraunces',serif; font-size:1.02rem;}
+  .tapas-desc{font-size:0.82rem; opacity:0.7; display:block; margin-top:3px;}
+  .tapas-where{font-size:0.78rem; opacity:0.6; white-space:nowrap;}
+
+  /* ---------- MAP / POINTS ---------- */
+  .points{list-style:none;}
+  .points li{
+    display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line);
+  }
+  .points li:last-child{border-bottom:none;}
+  .point-marker{
+    width:34px; height:34px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600; font-size:0.85rem;
+    background:var(--terracota); color:#fff;
+  }
+  .point-text h3{font-size:1rem; margin-bottom:3px; color:var(--azulejo-deep);}
+  .point-text p{font-size:0.87rem; color:#4a423b; line-height:1.5;}
+  .point-link{display:inline-block; margin-top:6px; font-size:0.78rem; font-weight:600; color:var(--terracota); text-decoration:none;}
+  .point-link:hover{text-decoration:underline;}
+  .card-link{display:inline-block; margin-top:8px; font-size:0.78rem; font-weight:600; color:var(--terracota); text-decoration:none;}
+  .card-link:hover{text-decoration:underline;}
+
+  /* ---------- MURAL BANNER ---------- */
+  .mural-banner{
+    border-radius:18px; padding:40px 30px;
+    background:
+      linear-gradient(120deg, var(--mural-2) 0%, var(--terracota) 45%, var(--mural) 100%);
+    color:#fff; position:relative; overflow:hidden;
+  }
+  .mural-banner::after{
+    content:""; position:absolute; right:-40px; bottom:-60px;
+    width:220px; height:220px; border-radius:50%;
+    background:rgba(255,255,255,0.12);
+  }
+  .mural-banner h2{color:#fff; max-width:20ch;}
+  .mural-banner p{margin-top:12px; max-width:42ch; font-size:0.95rem; line-height:1.55; opacity:0.95;}
+
+  /* ---------- OSCAR EXPERIENCE TICKET ---------- */
+  .ticket-wrap{display:flex; justify-content:center;}
+  .ticket{
+    width:100%; max-width:520px;
+    background:#fff; border-radius:18px;
+    display:grid; grid-template-columns:1fr auto;
+    box-shadow:0 18px 40px rgba(15,58,71,0.18);
+    border:1px solid var(--line);
+    position:relative;
+  }
+  .ticket::before{
+    content:""; position:absolute; left:74%; top:0; bottom:0;
+    width:0; border-left:2px dashed var(--line);
+  }
+  @media (max-width:480px){
+    .ticket{grid-template-columns:1fr;}
+    .ticket::before{display:none;}
+  }
+  .ticket-main{padding:26px 22px;}
+  .ticket-kicker{font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--terracota); font-weight:600;}
+  .ticket-title{font-family:'Fraunces',serif; font-size:1.5rem; color:var(--azulejo-deep); margin:6px 0 12px;}
+  .ticket-row{display:flex; justify-content:space-between; font-size:0.82rem; padding:6px 0; border-top:1px solid var(--line);}
+  .ticket-row .k{opacity:0.55; text-transform:uppercase; letter-spacing:0.06em; font-size:0.68rem;}
+  .ticket-row .v{font-weight:600; color:var(--ink);}
+  .ticket-qr{
+    background:var(--cal-2); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:22px; gap:10px;
+  }
+  .ticket-qr img{width:110px; height:110px; border-radius:8px; background:#fff; padding:6px;}
+  .ticket-qr span{font-size:0.62rem; text-align:center; opacity:0.6; max-width:120px; line-height:1.3;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:50px 0 70px; text-align:center;
+  }
+  footer p{font-size:0.85rem; opacity:0.6; max-width:380px; margin:0 auto; line-height:1.6;}
+  footer .sign{
+    font-family:'Fraunces',serif; font-style:italic; font-size:1.1rem;
+    margin-top:14px; color:var(--azulejo-deep);
+  }
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    .card{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Oscar <span>Experience</span></div>
+    <nav class="topnav">
+      <a href="#tapas">Tapas</a>
+      <a href="#murales">Murals</a>
+      <a href="#playa">Beach</a>
+      <a href="#malaga">Málaga</a>
+      <a href="#ticket">Your pass</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Exclusive access · for Erika only</div>
+    <h1>Welcome to your <em>Oscar Experience</em> in Málaga</h1>
+    <p class="hero-sub">Five days on the coast, one afternoon-evening reserved just for you: real tapas, beach bars by the sea, and the murals that turn this city into an open-air museum. No impossible itineraries — just the good stuff, no rush.</p>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="label">Duration</span><span class="val">5 days in Málaga</span></div>
+      <div class="meta-item"><span class="label">Your slot</span><span class="val">Afternoon · evening</span></div>
+      <div class="meta-item"><span class="label">Local guide</span><span class="val">Oscar</span></div>
+    </div>
+    <div class="tile-strip">
+      <span class="t1"></span><span class="t2"></span><span class="t3"></span>
+      <span class="t6"></span><span class="t4"></span><span class="t5"></span>
+    </div>
+  </div>
+</header>
+
+<section id="malaga">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div>
+        <h2>The essentials of the city</h2>
+        <div class="sec-kicker">In case we only have one afternoon to show off the city</div>
+      </div>
+    </div>
+    <ul class="points">
+      <li>
+        <div class="point-marker">A</div>
+        <div class="point-text">
+          <h3>Old Town &amp; Calle Larios</h3>
+          <p>The pedestrian artery of downtown, perfect for a first walk-through before sitting down for a drink.</p>
+          <a class="point-link" href="https://maps.google.com/?cid=17569746703113838598" target="_blank" rel="noopener">View on map →</a>
+        </div>
+      </li>
+      <li>
+        <div class="point-marker">B</div>
+        <div class="point-text">
+          <h3>Alcazaba</h3>
+          <p>The Moorish fortress overlooking the city: views of the port and the Cathedral from its walls. Ideal at sunset.</p>
+          <a class="point-link" href="https://maps.google.com/?cid=9541330371664720487" target="_blank" rel="noopener">View on map →</a>
+        </div>
+      </li>
+      <li>
+        <div class="point-marker">C</div>
+        <div class="point-text">
+          <h3>Muelle Uno &amp; Port</h3>
+          <p>A waterfront promenade next to Málaga's Pompidou, with the port skyline as backdrop. A great spot for a drink with a view.</p>
+          <a class="point-link" href="https://maps.google.com/?cid=2454110474856480835" target="_blank" rel="noopener">View on map →</a>
+        </div>
+      </li>
+      <li>
+        <div class="point-marker">D</div>
+        <div class="point-text">
+          <h3>University district &amp; Soho</h3>
+          <p>This is where you really step off the tourist circuit — and where the plan in point 2 takes place.</p>
+          <a class="point-link" href="https://maps.google.com/?cid=528066996526737259" target="_blank" rel="noopener">View on map →</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="murales">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div>
+        <h2>Street art: Soho and beyond</h2>
+        <div class="sec-kicker">The open-air museum you won't find in the classic guidebooks</div>
+      </div>
+    </div>
+    <div class="mural-banner reveal">
+      <h2>The Soho neighborhood holds Málaga's most renowned urban art</h2>
+      <p>Large-scale murals by international artists sit alongside smaller pieces on facades and shutters. But the university district, where Oscar lives, also hides its own murals on a few school buildings — a lesser-known route, perfect for wandering without the crowds.</p>
+    </div>
+    <div class="grid grid-2" style="margin-top:18px;">
+      <div class="card">
+        <div class="card-body">
+          <span class="card-tag">Main area</span>
+          <h3>Soho, Arts District (MAUS)</h3>
+          <p>Large-format works spread across streets near the port. Easy to walk, with good coffee stops along the way.</p>
+          <a class="card-link" href="https://maps.google.com/?cid=528066996526737259" target="_blank" rel="noopener">View on map →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <span class="card-tag">Featured mural</span>
+          <h3>"Las Ratas" by Roa</h3>
+          <p>One of Soho's most iconic pieces — a dark, striking mural by the Belgian street artist Roa, just off Calle Casas de Campos.</p>
+          <a class="card-link" href="https://maps.google.com/?cid=5500626751448991941" target="_blank" rel="noopener">View on map →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <span class="card-tag">Festival piece</span>
+          <h3>"Paz y Libertad" mural</h3>
+          <p>A large-scale female warrior mural painted during the 2013 MAUS festival, on Avenida del Comandante Benítez.</p>
+          <a class="card-link" href="https://maps.google.com/?cid=834939380177522659" target="_blank" rel="noopener">View on map →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <span class="card-tag">Optional stop</span>
+          <h3>CAC Málaga</h3>
+          <p>Contemporary art museum right next to Soho, with free entry — a good indoor stop if we want a break from the streets.</p>
+          <a class="card-link" href="https://maps.google.com/?cid=11300580436691486294" target="_blank" rel="noopener">View on map →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="playa">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <div>
+        <h2>Beach, beach bars and Pedregalejo</h2>
+        <div class="sec-kicker">To show you that in Málaga the beach comes alive at night too</div>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-body">
+          <span class="card-tag">The Málaga classic</span>
+          <h3>Beach bars along the coast</h3>
+          <p>The whole Málaga coastline is dotted with beach bars: skewered sardines, fried fish, and a table with your feet almost in the sand. As touristy as it is genuine.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <span class="card-tag">Charming neighborhood</span>
+          <h3>Pedregalejo Beach</h3>
+          <p>A former fishing village now part of the city. It's under renovation, so we'll see how it looks on the day — but it's still a great spot for a stroll and a drink.</p>
+          <a class="card-link" href="https://maps.google.com/?cid=2554888298616883590" target="_blank" rel="noopener">View on map →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <span class="card-tag">Where to eat</span>
+          <h3>Chiringuito El Merlo</h3>
+          <p>A well-loved beach bar right on the Pedregalejo promenade, known for its charcoal-grilled sardine skewers and fresh seafood.</p>
+          <a class="card-link" href="https://maps.google.com/?cid=15160299114061935455" target="_blank" rel="noopener">View on map →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tapas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div>
+        <h2>The promised tapas round</h2>
+        <div class="sec-kicker">Tapas guaranteed — I said it and I'm delivering</div>
+      </div>
+    </div>
+    <div class="tapas-list reveal">
+      <h2 style="font-size:1.2rem; margin-bottom:18px;">Oscar Experience Selection</h2>
+      <div class="tapas-row">
+        <div>
+          <span class="tapas-name">Sardine skewers (espeto)</span>
+          <span class="tapas-desc">Grilled over open coals, on bamboo sticks, facing the sea</span>
+        </div>
+        <span class="tapas-where">Coast / beach bar</span>
+      </div>
+      <div class="tapas-row">
+        <div>
+          <span class="tapas-name">Marinated anchovies</span>
+          <span class="tapas-desc">The classic that can't be missing from any tapas round</span>
+        </div>
+        <span class="tapas-where">City center</span>
+      </div>
+      <div class="tapas-row">
+        <div>
+          <span class="tapas-name">Porra antequerana</span>
+          <span class="tapas-desc">The Málaga take on cold tomato soup, thicker than gazpacho</span>
+        </div>
+        <span class="tapas-where">Any tapas bar</span>
+      </div>
+      <div class="tapas-row">
+        <div>
+          <span class="tapas-name">Sweet Málaga wine</span>
+          <span class="tapas-desc">For a toast, even if it's just to an "Oscar Experience"</span>
+        </div>
+        <span class="tapas-where">Traditional wine cellar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ticket">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05</div>
+      <div>
+        <h2>Your access pass</h2>
+        <div class="sec-kicker">Scan to save your Oscar Experience</div>
+      </div>
+    </div>
+    <div class="ticket-wrap reveal">
+      <div class="ticket">
+        <div class="ticket-main">
+          <span class="ticket-kicker">Personal pass</span>
+          <div class="ticket-title">Erika ✦ Málaga</div>
+          <div class="ticket-row"><span class="k">Host</span><span class="v">Oscar</span></div>
+          <div class="ticket-row"><span class="k">Time slot</span><span class="v">Afternoon · evening</span></div>
+          <div class="ticket-row"><span class="k">Includes</span><span class="v">Tapas + beach + murals</span></div>
+          <div class="ticket-row"><span class="k">Valid for</span><span class="v">Your entire stay</span></div>
+        </div>
+        <div class="ticket-qr">
+          <img id="qr-img" src="" alt="Access QR code">
+          <span>Scan to come back to this page anytime</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>This isn't your average tourist guide — it's the version I'm hoping will convince you that Málaga (and the company) are worth it.</p>
+    <div class="sign">See you soon, Erika</div>
+  </div>
+</footer>
+
+<script>
+  // QR points to the current page URL
+  (function(){
+    var currentUrl = window.location.href.split('#')[0];
+    var qrImg = document.getElementById('qr-img');
+    var apiUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=' + encodeURIComponent(currentUrl);
+    qrImg.src = apiUrl;
+  })();
+
+  // Reveal on scroll
+  var revealEls = document.querySelectorAll('.reveal');
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('show'); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(function(el){ obs.observe(el); });
+</script>
+
+</body>
+</html>
